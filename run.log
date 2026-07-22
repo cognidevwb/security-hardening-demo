@@ -1282,3 +1282,9 @@ note: no SI at /private/tmp/claude-501/-Users-rajasekharkarawalla-dev-2026-cogni
 [   78.3s] analysis: Cannot complete the security assessment — the deterministic findings (findings.json), exposure grounding (grounding.json), intent/gate config, and the source shards were all referenced but not provided in this turn, so there is no evidence to triage against.
 [   78.3s] confirm: Approve this spec? (Goal · Constraints · Acceptance Criteria · Out of scope) → Approve — start planning
 [   78.3s] ── phase assess done: Ok Triage & remediate complete.
+[   78.4s] ── phase render · Render the report
+[   78.4s]   Running ../tools/sec-report/target/release/sec-report
+[   78.9s]   log:   wrote /private/tmp/claude-501/-Users-rajasekharkarawalla-dev-2026-cognidev--cw-worktrees-playbooks-cleanup/b92a6700-4de7-4087-8928-940efcd2505f/scratchpad/sechard-demo/.cognidev/security/report.html (12265 bytes) - AI analysis: included
+[   78.9s]   log:   wrote .cognidev/run/summary.json (0 findings, 0 on attack surface)
+[   78.9s]   log:   published → security/ (security-report.html · SECURITY-REPORT.md · findings.json)
+[   79.0s] ── phase render done: Ok Tool `../tools/sec-report/target/release/sec-report` completed.

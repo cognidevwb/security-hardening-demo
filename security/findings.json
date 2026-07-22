@@ -1,0 +1,23 @@
+{
+  "summary": {
+    "total_findings": 0,
+    "by_severity": {},
+    "by_category": {},
+    "by_source": {},
+    "llm_used": false,
+    "tools_ran": {
+      "semgrep": "0 findings",
+      "sbom-gen": "0 findings"
+    },
+    "tools_skipped": {},
+    "by_exposure": {
+      "public": 0,
+      "internal": 0,
+      "unreachable": 0,
+      "unknown": 0
+    },
+    "reachable_finding_count": 0,
+    "si_grounded": true
+  },
+  "findings": []
+}
