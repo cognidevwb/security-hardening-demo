@@ -393,3 +393,7 @@ note: no SI at /private/tmp/claude-501/-Users-rajasekharkarawalla-dev-2026-cogni
 [   32.8s]   log:   → node: universal floor (osv-scanner · semgrep p/owasp-top-ten · owasp-scan · sbom-gen)
 [   36.9s]   log:   merged 0 finding(s) — severity={} — ran=['semgrep', 'sbom-gen'] skipped=[]
 [   37.1s] ── phase security-scan done: Ok Tool `../tools/sec-run/target/release/sec-run` completed.
+[   37.2s] ── phase si-ground · Rank by reachability
+[   37.2s]   Running ../tools/sec-ground/target/release/sec-ground
+[   37.6s]   log: si-ground: ranked 0 finding(s) by attack surface — public=0 internal=0 unreachable=0 unknown=0
+[   37.6s] ── phase si-ground done: Ok Tool `../tools/sec-ground/target/release/sec-ground` completed.
