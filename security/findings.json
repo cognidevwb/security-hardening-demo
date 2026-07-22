@@ -1,23 +1,127 @@
 {
   "summary": {
-    "total_findings": 0,
-    "by_severity": {},
-    "by_category": {},
-    "by_source": {},
+    "total_findings": 5,
+    "by_severity": {
+      "critical": 0,
+      "high": 2,
+      "medium": 2,
+      "low": 1
+    },
+    "by_category": {
+      "vuln-dep": 2,
+      "injection": 2,
+      "weak-crypto": 1
+    },
+    "by_source": {
+      "npm-cve": 2,
+      "owasp-scan": 3
+    },
     "llm_used": false,
     "tools_ran": {
-      "semgrep": "0 findings",
-      "sbom-gen": "0 findings"
+      "semgrep": "ran",
+      "npm-cve": "ran (osv-scanner absent)",
+      "owasp-scan": "ran",
+      "sbom-gen": "ran"
     },
-    "tools_skipped": {},
+    "tools_skipped": {
+      "kingfisher": "not-installed",
+      "osv-scanner": "not-installed",
+      "njsscan": "not-installed"
+    },
     "by_exposure": {
       "public": 0,
-      "internal": 0,
+      "internal": 5,
       "unreachable": 0,
       "unknown": 0
     },
-    "reachable_finding_count": 0,
+    "reachable_finding_count": 5,
     "si_grounded": true
   },
-  "findings": []
+  "findings": [
+    {
+      "category": "injection",
+      "severity": "high",
+      "method": "oss-tool",
+      "source": "owasp-scan",
+      "file": "src/auth.js",
+      "line": 9,
+      "snippet": "return eval(expr);                                        // eval of input",
+      "note": "A03/CWE-95: eval() executes arbitrary code [js-eval]",
+      "si": {
+        "exposure": "internal",
+        "on_attack_surface": false,
+        "reachable": true,
+        "near_data_access": false
+      },
+      "si_rank": 23
+    },
+    {
+      "category": "injection",
+      "severity": "high",
+      "method": "oss-tool",
+      "source": "owasp-scan",
+      "file": "src/db.js",
+      "line": 7,
+      "snippet": "const q = \"SELECT * FROM users WHERE id = \" + id;",
+      "note": "A03/CWE-89: SQL built by string concat/interpolation (SQL injection) [js-sql-concat]",
+      "si": {
+        "exposure": "internal",
+        "on_attack_surface": false,
+        "reachable": true,
+        "near_data_access": false
+      },
+      "si_rank": 23
+    },
+    {
+      "category": "vuln-dep",
+      "severity": "medium",
+      "method": "oss-tool",
+      "source": "npm-cve",
+      "file": "package.json",
+      "line": 0,
+      "snippet": "",
+      "note": "express 4.16.0: GHSA-rv95-896h-c2vc \u2014 Express.js Open Redirect in malformed URLs",
+      "si": {
+        "exposure": "internal",
+        "on_attack_surface": false,
+        "reachable": true,
+        "near_data_access": false
+      },
+      "si_rank": 22
+    },
+    {
+      "category": "weak-crypto",
+      "severity": "medium",
+      "method": "oss-tool",
+      "source": "owasp-scan",
+      "file": "src/auth.js",
+      "line": 6,
+      "snippet": "return crypto.createHash(\"md5\").update(pw).digest(\"hex\"); // weak hash",
+      "note": "A02/CWE-327: weak hash (MD5/SHA-1) [js-weak-hash]",
+      "si": {
+        "exposure": "internal",
+        "on_attack_surface": false,
+        "reachable": true,
+        "near_data_access": false
+      },
+      "si_rank": 22
+    },
+    {
+      "category": "vuln-dep",
+      "severity": "low",
+      "method": "oss-tool",
+      "source": "npm-cve",
+      "file": "package.json",
+      "line": 0,
+      "snippet": "",
+      "note": "express 4.16.0: GHSA-qw6h-vgh9-j6wx \u2014 express vulnerable to XSS via response.redirect()",
+      "si": {
+        "exposure": "internal",
+        "on_attack_surface": false,
+        "reachable": true,
+        "near_data_access": false
+      },
+      "si_rank": 21
+    }
+  ]
 }

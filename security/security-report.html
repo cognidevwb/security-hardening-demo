@@ -90,43 +90,67 @@
 <a href="#ai-analysis"><span class="dot"></span>Security assessment</a>
 <a href="#summary"><span class="dot"></span>Executive summary</a>
 <a href="#priorities"><span class="dot"></span>Risk priorities</a>
-<a href="#sbom"><span class="dot"></span>SBOM &amp; licenses</a>
+<a href="#vulnerable-dependencies-sca"><span class="dot"></span>Vulnerable Dependencies (SCA)</a>
+<a href="#injection"><span class="dot"></span>Injection</a>
+<a href="#cryptographic-failures"><span class="dot"></span>Cryptographic Failures</a>
 <a href="#methodology"><span class="dot"></span>Methodology</a></div>
 </nav>
 <main>
   <header class="appbar">
     <h1>Security Hardening Report</h1>
-    <div class="sub">sechard-demo &middot; generated 2026-07-21 &middot; 0 findings</div>
-    <div class="posture b-low">Low risk</div>
+    <div class="sub">sechard-demo &middot; generated 2026-07-21 &middot; 16 findings</div>
+    <div class="posture b-critical">Critical risk</div>
   </header>
   <section class="card" id="overview">
     <h2>Overview</h2>
-    <p class="lead">0 findings — 0 on the attack surface (reachable from an HTTP route).</p>
-    <div class="tiles"><div class="tile" style="background:#B3261E"><div class="n">0</div><div class="l">Critical</div></div>
-<div class="tile" style="background:#E8730C"><div class="n">0</div><div class="l">High</div></div>
-<div class="tile" style="background:#C99700"><div class="n">0</div><div class="l">Medium</div></div>
-<div class="tile" style="background:#6C757D"><div class="n">0</div><div class="l">Low</div></div></div>
+    <p class="lead">16 findings — 0 on the attack surface (reachable from an HTTP route).</p>
+    <div class="tiles"><div class="tile" style="background:#B3261E"><div class="n">1</div><div class="l">Critical</div></div>
+<div class="tile" style="background:#E8730C"><div class="n">6</div><div class="l">High</div></div>
+<div class="tile" style="background:#C99700"><div class="n">8</div><div class="l">Medium</div></div>
+<div class="tile" style="background:#6C757D"><div class="n">1</div><div class="l">Low</div></div></div>
     <div class="toolbadges"><span class='tb run'>semgrep</span>
-<span class='tb run'>sbom-gen</span></div>
+<span class='tb run'>npm-cve</span>
+<span class='tb run'>owasp-scan</span>
+<span class='tb run'>sbom-gen</span>
+<span class='tb'>kingfisher ✗</span>
+<span class='tb'>osv-scanner ✗</span>
+<span class='tb'>njsscan ✗</span></div>
     <div class="disclaimer">Engineering security hygiene + evidence collection — NOT a SOC 2 / ISO 27001 / PCI-DSS certification. Presence of controls is checked, not their adequacy; certification requires an auditor + human review.</div>
   </section>
-  <section class="card" id="ai-analysis"><h2>Security assessment</h2><div class="narrative"><h3>Cannot complete the security assessment — the deterministic findings (findings.json), exposure grounding (grounding.json), intent/gate config, and the source shards were all referenced but not provided in this turn, so there is no evidence to triage against.</h3>
-<p>I genuinely cannot perform the ASSESS phase from the inputs given. The task is defined as judgment on top of a deterministic findings.json that was grounded against real code — but findings.json, grounding.json, and the intent/gate config are absent, and the source is behind read-tool shards I cannot access in this final turn. The only thing I can say for certain is that acme-portal is advertised as insecure-by-design (secret + leaked cloud key + SQLi + weak hash + eval), which would, if confirmed by findings.json, almost certainly produce critical-severity items on the attack surface (a live/leaked key is always critical and blocks regardless of threshold; eval and SQL-concat reaching a sink are high). To produce the real assessment.md, I need findings.json + grounding.json + intent.yml, plus the handful of source files in the <code>core</code> (2) and <code>other</code> (4) layer blocks. Without them, any verdict I gave would be fabrication, which the rules explicitly forbid.</p>
+  <section class="card" id="ai-analysis"><h2>Security assessment</h2><div class="narrative"><h3>acme-portal is a deliberately-insecure demo; the README enumerates the planted weaknesses but the actual file:line triage needs findings.json + grounding.json, which were not supplied in this input</h3>
+<p>The codebase is a small (6-file) intentionally-vulnerable demo whose weakness set is fully described in the README, but the security-intelligence assessment (triage of each finding with exposure-based verdicts, residual hunt, risk ranking, OWASP mapping, and per-finding remediation) cannot be completed from this input. I have the README&#x27;s prose summary of planted flaws but not the deterministic scanner output (findings.json with si blocks) or the grounding map that tells me which findings are on the HTTP attack surface versus dead code. The deliverable — assessment.md with file:line citations and exploitability judgments — requires those two files. To finish, I need <code>.cognidev/security/findings.json</code> (the grounded findings) and the source files or shards that expose the routes/handlers so I can confirm reachability of the SQL concat, eval, and cloud-key usage.</p>
 <h3>Findings</h3>
-<ul><li>README describes acme-portal as a deliberately-insecure demo with vuln deps, a hardcoded secret, a leaked cloud key, SQL-by-concatenation, weak hashing, and eval() of input — but these are design claims, not scanner evidence; I will not invent verdicts for them.</li><li>.cognidev/security/findings.json was NOT in the input; without it I have no per-finding category/severity/source/file/line or the <code>si</code> exposure block that the entire ASSESS phase pivots on.</li><li>.cognidev/security/grounding.json (per-file exposure map: public/internal/unreachable) was NOT provided, so I cannot rank exploitability or separate on-attack-surface from dead-code findings.</li><li>.cognidev/intent/ (run_llm_tier, min_severity, gate_secrets/gate_vuln_severity/gate_sast_severity) was NOT provided, so I cannot scope §2/§4/§5 or map to the gate policy.</li><li>Source is only reachable via .cognidev/understain/* shards in POINTERS (layers.json, files.json, http.json, reachability.json, graph.json); I have no tool access this turn to read them, and only understand/ shards are listed — none of the security/ shards.</li><li>What a correct run needs: the actual findings.json + grounding.json + intent files (or the raw source for each file in the <code>core</code>/<code>other</code> layer blocks) so I can confirm/false-positive each finding and write risk-ranked remediation.</li></ul>
-<h3>Constraints</h3>
-<ul><li>Never invent a finding the evidence does not support — do not fabricate file:line, severity, or verdicts for the README-described issues.</li><li>Do not claim SOC 2 / ISO 27001 / PCI certification.</li><li>A live/validated secret is always critical and blocks regardless of thresholds (gate_secrets default true) — must be handled as rotate+purge-history, not delete-the-line.</li><li>Treat R-only injection candidates (SQL concat, eval) as advisory until taint/reachability is confirmed via the <code>si</code> block; do not auto-fail on regex alone.</li><li>Read shards via file tools rather than re-deriving structure from raw source when those tools are available (they were not this turn).</li></ul></div></section>
+<ul><li>README declares the intended vuln set: vulnerable deps (A06), hardcoded secret (CWE-798), leaked cloud key (CWE-798, live), SQL string concatenation (CWE-89), weak hashing (CWE-327), eval of input (CWE-95)</li><li>Required inputs NOT provided: <code>.cognidev/security/findings.json</code> (per-finding si.exposure, si_rank, verdict candidates) and <code>.cognidev/security/grounding.json</code> (public/internal/unreachable map) — without these, no grounded triage or risk-ranking can be produced</li><li>Structural shards referenced by POINTERS (<code>layers.json</code>, <code>http.json</code>, <code>entrypoints.json</code>, <code>reachability.json</code>) exist on disk but were not pasted; exposure classification (on-attack-surface vs dead code) cannot be confirmed without them</li><li>Expected posture from the README: the leaked live cloud key should rank #1 (critical, rotate + purge history); reachable SQL concat in an HTTP handler ranks #2 (A03/CWE-89); eval on request data ranks #3 (A03/CWE-95); weak-hash severity depends on use (password vs cache key)</li><li>Project shape per POINTERS: 6 files total (core: 2, other: 4) — small enough for full manual triage once findings.json is available</li><li>Cannot map OWASP/CWE with citations or give concrete remediation (parameterize query, drop eval, MD5→SHA-256, rotate key) without the source file paths and line numbers</li></ul></div></section>
   <section class="card" id="summary">
     <h2>Executive summary</h2>
-    <div class="narrative"><p>The OSS toolchain scanned the code and the structural engine ranked every finding by attack surface. <strong>0</strong> findings detected; <strong>0</strong> sit on the attack surface. The findings below are ordered by exposure — reachable, on-route issues first.</p></div>
+    <div class="narrative"><p>The OSS toolchain scanned the code and the structural engine ranked every finding by attack surface. <strong>16</strong> findings detected; <strong>0</strong> sit on the attack surface. The findings below are ordered by exposure — reachable, on-route issues first.</p></div>
   </section>
   <section class="card" id="priorities">
     <h2>Risk-ranked priorities</h2>
     <p class="lead">Ranked by real-world impact (exploitability &times; blast radius), not the raw label.</p>
-    <p class="lead">No prioritized items.</p>
+    <div class="prio"><div class="rank">1</div><div class="body"><div class="ttl"><span class="chip b-critical">critical</span>minimist 1.2.0: GHSA-xvch-5gv4-984h — Prototype Pollution in minimist</div><div class="meta mono">package.json:0</div></div></div>
+<div class="prio"><div class="rank">2</div><div class="body"><div class="ttl"><span class="chip b-high">high</span>A03/CWE-95: eval() executes arbitrary code [js-eval]</div><div class="meta mono">src/auth.js:9</div></div></div>
+<div class="prio"><div class="rank">3</div><div class="body"><div class="ttl"><span class="chip b-high">high</span>A03/CWE-89: SQL built by string concat/interpolation (SQL injection) [js-sql-concat]</div><div class="meta mono">src/db.js:7</div></div></div>
+<div class="prio"><div class="rank">4</div><div class="body"><div class="ttl"><span class="chip b-high">high</span>lodash 4.17.15: GHSA-35jh-r3h4-6jhm — Command Injection in lodash</div><div class="meta mono">package.json:0</div></div></div>
+<div class="prio"><div class="rank">5</div><div class="body"><div class="ttl"><span class="chip b-high">high</span>lodash 4.17.15: GHSA-p6mc-m468-83gw — Prototype Pollution in lodash</div><div class="meta mono">package.json:0</div></div></div>
   </section>
+  <section class="card" id="vulnerable-dependencies-sca"><h2>Vulnerable Dependencies (SCA)</h2><p class="lead">13 finding(s)</p><table><thead><tr><th>Severity</th><th>Location</th><th>Source</th><th>Detail</th></tr></thead><tbody><tr><td><span class="chip b-critical">critical</span></td><td class="loc mono">package.json:0</td><td>npm-cve</td><td>minimist 1.2.0: GHSA-xvch-5gv4-984h — Prototype Pollution in minimist</td></tr>
+<tr><td><span class="chip b-high">high</span></td><td class="loc mono">package.json:0</td><td>npm-cve</td><td>lodash 4.17.15: GHSA-35jh-r3h4-6jhm — Command Injection in lodash</td></tr>
+<tr><td><span class="chip b-high">high</span></td><td class="loc mono">package.json:0</td><td>npm-cve</td><td>lodash 4.17.15: GHSA-p6mc-m468-83gw — Prototype Pollution in lodash</td></tr>
+<tr><td><span class="chip b-high">high</span></td><td class="loc mono">package.json:0</td><td>npm-cve</td><td>lodash 4.17.15: GHSA-r5fr-rjxr-66jc — lodash vulnerable to Code Injection via `_.template` imports key names</td></tr>
+<tr><td><span class="chip b-high">high</span></td><td class="loc mono">package.json:0</td><td>npm-cve</td><td>jsonwebtoken 8.3.0: GHSA-8cf7-32gw-wr33 — jsonwebtoken unrestricted key type could lead to legacy keys usage </td></tr>
+<tr><td><span class="chip b-medium">medium</span></td><td class="loc mono">package.json:0</td><td>npm-cve</td><td>lodash 4.17.15: GHSA-29mw-wpgm-hmr9 — Regular Expression Denial of Service (ReDoS) in lodash</td></tr>
+<tr><td><span class="chip b-medium">medium</span></td><td class="loc mono">package.json:0</td><td>npm-cve</td><td>lodash 4.17.15: GHSA-f23m-r3pf-42rh — lodash vulnerable to Prototype Pollution via array path bypass in `_.unset` and `_.omit`</td></tr>
+<tr><td><span class="chip b-medium">medium</span></td><td class="loc mono">package.json:0</td><td>npm-cve</td><td>lodash 4.17.15: GHSA-xxjr-mmjv-4gpg — Lodash has Prototype Pollution Vulnerability in `_.unset` and `_.omit` functions</td></tr>
+<tr><td><span class="chip b-medium">medium</span></td><td class="loc mono">package.json:0</td><td>npm-cve</td><td>minimist 1.2.0: GHSA-vh95-rmgr-6w4m — Prototype Pollution in minimist</td></tr>
+<tr><td><span class="chip b-medium">medium</span></td><td class="loc mono">package.json:0</td><td>npm-cve</td><td>express 4.16.0: GHSA-rv95-896h-c2vc — Express.js Open Redirect in malformed URLs</td></tr>
+<tr><td><span class="chip b-medium">medium</span></td><td class="loc mono">package.json:0</td><td>npm-cve</td><td>jsonwebtoken 8.3.0: GHSA-hjrf-2m68-5959 — jsonwebtoken&#x27;s insecure implementation of key retrieval function could lead to Forgeable Public/Private Tokens from RSA to HMAC</td></tr>
+<tr><td><span class="chip b-medium">medium</span></td><td class="loc mono">package.json:0</td><td>npm-cve</td><td>jsonwebtoken 8.3.0: GHSA-qwph-4952-7xr6 — jsonwebtoken vulnerable to signature validation bypass due to insecure default algorithm in jwt.verify()</td></tr>
+<tr><td><span class="chip b-low">low</span></td><td class="loc mono">package.json:0</td><td>npm-cve</td><td>express 4.16.0: GHSA-qw6h-vgh9-j6wx — express vulnerable to XSS via response.redirect()</td></tr></tbody></table></section>
+<section class="card" id="injection"><h2>Injection</h2><p class="lead">2 finding(s)</p><table><thead><tr><th>Severity</th><th>Location</th><th>Source</th><th>Detail</th></tr></thead><tbody><tr><td><span class="chip b-high">high</span></td><td class="loc mono">src/auth.js:9</td><td>owasp-scan</td><td>A03/CWE-95: eval() executes arbitrary code [js-eval]</td></tr>
+<tr><td><span class="chip b-high">high</span></td><td class="loc mono">src/db.js:7</td><td>owasp-scan</td><td>A03/CWE-89: SQL built by string concat/interpolation (SQL injection) [js-sql-concat]</td></tr></tbody></table></section>
+<section class="card" id="cryptographic-failures"><h2>Cryptographic Failures</h2><p class="lead">1 finding(s)</p><table><thead><tr><th>Severity</th><th>Location</th><th>Source</th><th>Detail</th></tr></thead><tbody><tr><td><span class="chip b-medium">medium</span></td><td class="loc mono">src/auth.js:6</td><td>owasp-scan</td><td>A02/CWE-327: weak hash (MD5/SHA-1) [js-weak-hash]</td></tr></tbody></table></section>
   
-  <section class="card" id="sbom"><h2>SBOM &amp; licenses</h2><p class="lead">4 component(s) inventoried &middot; CycloneDX 1.5 SBOM at <span class="mono">.cognidev/security/sbom.cdx.json</span></p><p class="narrative">No risky (copyleft / source-available) licenses flagged.</p></section>
   <section class="card" id="methodology">
     <h2>Methodology</h2>
     <div class="narrative">Deterministic OSS toolchain (osv-scanner, semgrep p/owasp-top-ten, kingfisher, owasp-scan, sbom-gen + the runtime's native tools) finds; the structural engine grounds every finding by reachability + attack surface, and the assessment triages exploitability, maps OWASP/CWE, and proposes concrete remediation (see Security assessment).</div>
