@@ -381,3 +381,9 @@ note: no SI at /private/tmp/claude-501/-Users-rajasekharkarawalla-dev-2026-cogni
 [   32.0s] question run_llm_tier → "triage-and-residual"
 [   32.0s] question llm_provider → "auto"
 [   32.0s] ── phase capture done: Ok Captured 15 answers across 6 steps.
+[   32.1s] ── phase understand · Understand the codebase
+[   32.1s]   Understanding the any target at /private/tmp/claude-501/-Users-rajasekharkarawalla-dev-2026-cognidev--cw-worktrees-playbooks-cleanup/b92a6700-4de7-4087-8928-940efcd2505f/scratchpad/sechard-demo
+[   32.1s]   Understanding the any code (in-process)
+[   32.2s]   Building class + sequence diagrams
+[   32.2s]   Structural analysis ready — open the project to explore it.
+[   32.2s] ── phase understand done: Ok Structural analysis written to /private/tmp/claude-501/-Users-rajasekharkarawalla-dev-2026-cognidev--cw-worktrees-playbooks-cleanup/b92a6700-4de7-4087-8928-940efcd2505f/scratchpad/sechard-demo/.cognidev/understand
