@@ -387,3 +387,9 @@ note: no SI at /private/tmp/claude-501/-Users-rajasekharkarawalla-dev-2026-cogni
 [   32.2s]   Building class + sequence diagrams
 [   32.2s]   Structural analysis ready — open the project to explore it.
 [   32.2s] ── phase understand done: Ok Structural analysis written to /private/tmp/claude-501/-Users-rajasekharkarawalla-dev-2026-cognidev--cw-worktrees-playbooks-cleanup/b92a6700-4de7-4087-8928-940efcd2505f/scratchpad/sechard-demo/.cognidev/understand
+[   32.3s] ── phase security-scan · Scan for vulnerabilities
+[   32.3s]   Running ../tools/sec-run/target/release/sec-run
+[   32.8s]   log: security-hardening: runtimes = node 
+[   32.8s]   log:   → node: universal floor (osv-scanner · semgrep p/owasp-top-ten · owasp-scan · sbom-gen)
+[   36.9s]   log:   merged 0 finding(s) — severity={} — ran=['semgrep', 'sbom-gen'] skipped=[]
+[   37.1s] ── phase security-scan done: Ok Tool `../tools/sec-run/target/release/sec-run` completed.
