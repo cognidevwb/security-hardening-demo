@@ -1288,3 +1288,9 @@ note: no SI at /private/tmp/claude-501/-Users-rajasekharkarawalla-dev-2026-cogni
 [   78.9s]   log:   wrote .cognidev/run/summary.json (0 findings, 0 on attack surface)
 [   78.9s]   log:   published → security/ (security-report.html · SECURITY-REPORT.md · findings.json)
 [   79.0s] ── phase render done: Ok Tool `../tools/sec-report/target/release/sec-report` completed.
+[   79.1s] ── phase gates · Policy gates
+[   79.1s]   Running ../tools/sec-gate/target/release/sec-gate
+[   79.5s]   log: gates: 0 finding(s) · by-severity {}
+[   79.5s]   log: gates: policy — any-critical=block, secrets=block, vuln-dep>=high, sast>=critical
+[   79.5s]   log: gates: ✅ no blocking findings
+[   79.5s] ── phase gates done: Ok Tool `../tools/sec-gate/target/release/sec-gate` completed.
